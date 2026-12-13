@@ -1,0 +1,1036 @@
+\documentclass[11pt]{amsart}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cinf}[1]{\lVert #1\rVert_\infty}
+\numberwithin{equation}{section}
+\title[Directed passage in fractal percolation]{Growth and fluctuations of directed passage\protect\\ in dyadic fractal percolation}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 13, 2026}
+\subjclass[2020]{60K35, 28A80, 60J80}
+\keywords{Fractal percolation, directed paths, last passage, growth exponent}
+\begin{document}
+\begin{abstract}
+Consider dyadic fractal percolation in any fixed dimension $d\ge2$, with retention probability $p$.
+For $2^{-d}<p<1$ we prove that the maximum number $L_n$ of retained sites on a directed path at level $n$ is $2^{\gamma n+o(n)}$ almost surely on survival, with a deterministic $0<\gamma<1$.
+We treat both coordinatewise increasing paths and nearest-neighbor space-time paths with free spatial endpoints.
+The exponent is Lipschitz in $\log_2 p$.
+Conditional on survival, the fluctuations of $\log L_n$ have order one.
+In dimension two the mean is comparable to $2^{\gamma n}$ and $\gamma$ is the maximum Hausdorff dimension of the intersection of the limit set with a directed curve, for both path families. We obtain the exponential rate of lower deviations and the double-exponential rate of upper deviations.
+The proof compares coarse chains that concatenate freely with chains that admit ordered representatives.
+A fixed block of the former gives a uniform exponential moment for the normalized maximum of the latter.
+A separate geometric argument with vector velocities gives an explicit power saving simultaneously over all paths.
+\end{abstract}
+\maketitle
+
+\section{The two path models and the results}
+Start from one retained unit cube in $\R^d$, $d\ge2$.
+Give each positive-depth dyadic subcube an independent Bernoulli label of parameter $p$, even below deleted cubes.
+A cube is retained if all labels down to and including its own are one.
+Genealogical containment uses the dyadic tree. We use closed cubes for geometric intersections, without identifying distinct cubes sharing a boundary.
+Write $Z_n$ for the number of retained cubes at level $n$ and $\cS=\{Z_n>0\ \forall n\}$ for survival.
+The compact limit set $E$ is the intersection over $n$ of the unions of the retained closed cubes. Thus $\cS=\{E\ne\varnothing\}$.
+
+At level $n$ put $N=2^n$ and index the cubes by $a\in\{0,\ldots,N-1\}^d$, so the corresponding closed cube is $(a+[0,1]^d)/N$.
+A path may visit any sites, and scores one for each retained site it visits, including either endpoint. We use two alternative path families.
+\begin{itemize}
+\item In the \emph{orthant model}, the path takes positive coordinate steps from $0$ to $(N-1,\ldots,N-1)$.
+\item In the \emph{space-time model}, write sites as $(x,t)\in\Z^{d-1}\times\Z$. The path runs from $t=0$ to $t=N-1$ within the grid, taking steps $(\pm e_i,1)$, $1\le i<d$. Both spatial endpoints are free.
+\end{itemize}
+For either fixed choice write $L_n$ for the maximum score and $\ell_n=\E L_n$ for its unconditional mean. In particular $L_0=1$.
+
+\begin{theorem}[Growth and continuity]\label{thm:growth}
+For $2^{-d}<p<1$ there is a deterministic $\gamma$ depending on $p,d$ and the path family such that
+\[
+ 0<\gamma<1,\qquad \gamma\le d+\log_2 p,\qquad
+ \lim_{n\to\infty}\frac{\log_2\ell_n}{n}=\gamma,\qquad
+ \lim_{n\to\infty}\frac{\log_2 L_n}{n}=\gamma
+ \quad\text{almost surely on }\cS.
+\]
+After setting $\gamma(p)=0$ for $p\le 2^{-d}$ and $\gamma(1)=1$,
+\[
+ 0\le\gamma(p)-\gamma(q)\le\log_2(p/q)
+ \qquad(0<q\le p\le1).
+\]
+For every fixed $p$, the extended exponent is also the almost sure limit of $n^{-1}\log_2(1+L_n)$ on survival when survival is possible, and on the whole probability space when extinction is certain.
+\end{theorem}
+
+We give an infimum formula for $\gamma$ in Proposition~\ref{prop:formula}. In dimension two, Theorem~\ref{thm:strict} gives a matching supremum formula and proves $\ell_n\asymp 2^{\gamma n}$, with constants independent of $n$. Theorem~\ref{thm:dim} identifies this planar exponent geometrically as the maximum Hausdorff dimension of $E\cap P$ among directed curves $P$, almost surely on survival.
+
+\begin{theorem}[Fluctuations]\label{thm:fluct}
+For $2^{-d}<p<1$ there are $c,C,\alpha>0$ such that, for all $n\ge0$,
+\[
+ \E\exp(c L_n/\ell_n)\le C,\qquad
+ \PP(0<L_n\le u\ell_n)\le C u^\alpha
+ \quad(0<u\le1).
+\]
+Both conditional variances
+\[
+ \operatorname{Var}(\log L_n\mid\cS),\qquad
+ \operatorname{Var}(L_n/\ell_n\mid\cS)
+\]
+are bounded above and bounded away from zero for all sufficiently large $n$. In addition
+$\log L_n=\log\ell_n+O(\log n)$ almost surely on $\cS$.
+\end{theorem}
+
+\begin{theorem}[A uniform power saving]\label{thm:power}
+For every $0\le p<1$ there are $\delta,c>0$ such that, for all sufficiently large $n$,
+\[
+ \PP\big(L_n>2^{(1-\delta)n}\big)\le \exp(-2^{cn}).
+\]
+The bound holds even for the number of retained \emph{closed} cubes meeting any one continuous directed path, maximized over all such paths in the unit cube. Here directed means coordinatewise nondecreasing in the orthant model, and a graph with spatial speed at most one in the $\ell^1$ metric in the space-time model.
+\end{theorem}
+
+
+\begin{theorem}[Deviation rates]\label{thm:rates}
+Let $2^{-d}<p<1$, put $q=\PP(\cS^c)$, and set
+$\tau=f'(q)$ for $f(s)=(1-p+ps)^{2^d}$. Then $0<\tau<1$, and
+\begin{align}
+ \lim_{n\to\infty}\frac1n\log \PP(L_n\le 2^{xn}\mid\cS)
+ &= (1-x/\gamma)\log\tau &&(0\le x<\gamma),\label{eq:left}\\
+ \lim_{n\to\infty}\frac1n\log_2\big(-\log \PP(L_n\ge 2^{xn}\mid\cS)\big)
+ &= \frac{x-\gamma}{1-\gamma} &&(\gamma<x\le1).\label{eq:right}
+\end{align}
+\end{theorem}
+
+Here $\log$ is the natural logarithm.
+Section~\ref{sec:rates} proves uniform bounds that also cover thresholds closer to the mean.
+Small scores occur at the cost of keeping the population small for an initial stretch of the tree.
+Large scores can be realized by retaining a long, prescribed chain of coarse cubes and then using typical scores in their independent subtrees.
+
+\paragraph{Context and scope.}
+Ganguly, Ginsburg and Jing \cite[Theorem~1.7 and Remarks~1.8--1.9]{GGJ} prove a planar bound at scale $2^n\exp(-cn/\log n)$, discuss higher dimensions, and predict a growth exponent.
+The space-time steps here are those of \cite[Definition~1.10]{GGJ}, with $d$ denoting total dimension.
+The planar draft of Shmalo \cite{Shmalo} proves a fixed power saving by finding holes near chords and using a quadratic weight. Section~\ref{sec:geometry} adapts that argument to vector velocities and closed cubes.
+The present exponent statement concerns a fixed bounded region and, necessarily, survival there. In Section~\ref{sec:boundary} we treat the half-open endpoint convention of \cite[Definitions~2.2--2.3]{GGJ}.
+We use the usual isotropic dyadic subdivision throughout. The anisotropic model of \cite[Theorem~1.12]{GGJ} is outside this scope.
+
+The qualitative absence of nonconstant directed curves follows already from pure $1$-unrectifiability in all these dimensions \cite[Theorem~4.17]{BJJKP}. See also Chayes \cite{Chayes} for the planar problem.
+Here we obtain quantitative estimates at finite depth, including for paths chosen after the configuration has been seen.
+
+\paragraph{Related work.} Fractal percolation was introduced by Mandelbrot~\cite{Man}. Chayes, Chayes and Durrett~\cite{CCD} studied its connectivity and proved a crossing transition, Dekking and Meester~\cite{DM} and Falconer and Grimmett~\cite{FGr} studied the structure and geometry of the limit set, and Lyons~\cite{Ly} related percolation on trees to the branching number. Rams and Simon~\cite{RSi} studied the geometry of fractal percolation, Broman, Camia, Joosten and Meester~\cite{BCJM} H\"older curves in the limit set, Falconer and Jin~\cite{FJ} dimension conservation, Shmerkin and Suomala~\cite{SS} its largest slice, and Buczolich, J\"arvenp\"a\"a, J\"arvenp\"a\"a, Keleti and P\"oyht\"ari~\cite{BJJKP} its unrectifiability. Chayes~\cite{Cha96} studied the length of the shortest crossing in the supercritical phase, and Ganguly, Ginsburg and Nam~\cite{GGN} studied last passage percolation in hierarchical environments. Directed fractal percolation was considered by Chayes~\cite{Chayes} and by Ganguly, Ginsburg and Jing~\cite{GGJ}, whose growth prediction is addressed here.
+
+\section{Ordered representatives and concatenation}\label{sec:chains}
+Let $\cC$ be the nonnegative orthant or the cone $\{(x,t):t\ge\|x\|_1\}$, respectively. Write $y\preceq z$ if $z-y\in\cC$.
+Let $H_n$ be the largest number of distinct retained level-$n$ cubes that admit one representative per cube in a common nondecreasing sequence for this order. Representatives may coincide.
+Write $S_n$ for the largest number of distinct retained cubes that can be listed so that \emph{every} point of each earlier cube precedes \emph{every} point of each later one.
+Set both maxima to zero if $Z_n=0$.
+All these random variables depend on finitely many labels.
+Joining successive representatives by segments shows that $H_n$ is precisely the continuous maximum in Theorem~\ref{thm:power}, allowing a singleton path. The converse follows by recording one visit to each cube.
+Put $M_n=\E H_n$.
+
+\begin{lemma}[Rounding]\label{lem:round}
+There exists a constant $D_d<\infty$ such that
+\[
+ L_n\le H_n\le D_d L_n
+\]
+in either model. In particular $H_n\le A_d2^n$ with $A_d=dD_d$.
+\end{lemma}
+\begin{proof}
+For the first inequality use the lower corners of the cubes visited by a lattice path. The case $n=0$ is immediate.
+For the other direction dilate the grid by $N$, write each selected representative as $y=a+w$ with $w\in[0,1]^d$, and consider a finite family of integer linear forms $F$ whose simultaneous nonnegativity defines the cone.
+Take the coordinate forms for the orthant and all $F_\sigma(x,t)=t+\sigma\cdot x$, $\sigma\in\{-1,1\}^{d-1}$, for the space-time cone.
+Color each representative by the tuple $(\lfloor F(w)\rfloor)_F$, and in the space-time case include also the parity of the sum of the coordinates of $a$.
+Only a bounded number $D_d$ of colors is needed.
+Within each color the values $F(a)=\lfloor F(y)\rfloor-\lfloor F(w)\rfloor$ are nondecreasing, hence so are the indices in the cone order.
+
+In the orthant the resulting indices are visited by a corner-to-corner path.
+In space-time consecutive distinct indices in a color have a positive time gap $h$ at least their spatial $\ell^1$ distance $b$. The parity condition gives $h-b$ even.
+Follow a shortest spatial route inside the grid and fill the remaining time by two-step returns along an adjacent edge. Such an edge exists at every site since $d,N\ge2$. One can extend to the first and last time layers by walking backwards and forwards, respectively.
+The largest color thus gives the desired bound.
+\end{proof}
+
+For a cube $Q$ at depth $m$, let $H_n(Q)$ use only the $n$ levels below $Q$, treating $Q$ as retained.
+Conditional on the labels $\cF_m$ through level $m$, these are independent copies of $H_n$ over all $2^{dm}$ cubes.
+Denote by $\mathcal R_m$ the set of actually retained level-$m$ cubes and choose a maximizing list $\mathcal B_m$ for $S_m$ with a deterministic tie-break.
+
+\begin{lemma}[Block comparisons]\label{lem:block}
+For $m,n\ge0$,
+\begin{align}
+ \sum_{Q\in\mathcal B_m}H_n(Q)
+ &\le H_{m+n}\le\sum_{Q\in\mathcal R_m}H_n(Q),\label{eq:sum}\\
+ \max_{Q\in\mathcal R_m}H_n(Q)
+ &\le H_{m+n}\le H_m\max_{Q\text{ at depth }m}H_n(Q),\label{eq:max}
+\end{align}
+where an empty maximum is zero. In particular, with $\mu=2^d p$,
+\begin{equation}\label{eq:mean}
+ (\E S_m)M_n\le M_{m+n}\le\mu^m M_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lists obtained inside cubes of $\mathcal B_m$ concatenate in their given order, since the order holds for every pair of points from the respective cubes.
+A list in any single retained cube also works globally.
+Conversely each selected fine cube has exactly one genealogical parent at depth $m$, even if its representative is on a common face.
+Keeping the first representative per parent gives an admissible list of parents.
+Keeping all the representatives with any given parent gives an admissible list within it by transitivity, even if visits are separated in the original ordering.
+This proves both upper bounds. Conditional expectation in \eqref{eq:sum} gives \eqref{eq:mean} since $\E Z_m=\mu^m$.
+\end{proof}
+
+\begin{lemma}[A profitable block]\label{lem:profit}
+If $\mu>1$, then $\E S_k\to\infty$. In particular there is a fixed $k\ge1$ with $a:=\E S_k>1$.
+\end{lemma}
+\begin{proof}
+The offspring generating function is $f(s)=(1-p+ps)^{2^d}$, so $\E s^{Z_m}=f^{\circ m}(s)$.
+When $0<p<1$, strict convexity and $f'(1)=\mu$ imply that for $\mu>1$ the iterates from any $0\le s<1$ converge monotonically to the smaller fixed point $q<1$, with $f'(q)<1$.
+For $\mu\le1$ the only fixed point is one and the iterates converge to one.
+In particular $q=\PP(\cS^c)$ in the supercritical case by taking $s=0$.
+The claims for $p=0,1$ follow directly.
+
+Fix an arbitrary integer $h\ge1$. In a fully retained tree of some fixed depth $r$ one can select $h$ cubes ordered for every choice of representatives.
+For the orthant take indices $(2j,\ldots,2j)$, $0\le j<h$. For space-time keep the spatial index zero and take time indices $(d+1)j$.
+The minimum time difference between consecutive cubes is $d$ in integer units, and their maximum spatial distance is $d-1$ in $\ell^1$.
+Choose $r$ large enough for all the indices to fit.
+Each retained depth-$m$ cube has probability $b>0$ of having every descendant through the next $r$ levels retained, independently given $\cF_m$.
+Consequently
+\[
+ \PP(S_{m+r}\ge h)\ge 1-f^{\circ m}(1-b)\longrightarrow 1-q .
+\]
+Here the limit refers to the right hand side. Thus $\liminf_k\E S_k\ge h(1-q)$ for every $h$.
+\end{proof}
+
+\section{A moment bound and the growth exponent}\label{sec:growth}
+The strict lists enter only through the existence of one profitable block. They need not have the same asymptotic growth as the lists with ordered representatives for this argument to work.
+
+\begin{lemma}\label{lem:moment}
+Suppose $\mu>1$. There exists $C_0\ge1$ such that
+\[
+ X_n:=H_n/M_n,\qquad
+ \sup_{n\ge0}\E X_n^j\le C_0^j j!\quad(j=0,1,\ldots),\qquad
+ \sup_{n\ge0}\E e^{X_n/(2C_0)}\le 2 .
+\]
+\end{lemma}
+\begin{proof}
+Take $k,a$ from Lemma~\ref{lem:profit}, put $B=2^{dk}$ and ignore retention of the prefix cubes in the upper bound of \eqref{eq:sum}.
+Together with \eqref{eq:mean} this gives the pointwise inequality
+\[
+ X_{n+k}\le a^{-1}\sum_{i=1}^B X_n^{(i)}
+\]
+for independent copies on the right.
+Choose an integer $r\ge2$ so that
+\[
+ \rho:=B/a^r<1,\qquad \binom{j+B-1}{B-1}\le a^j \quad(j>r).
+\]
+The latter is possible since $B$ is fixed.
+
+First write $U_n=\E X_n^r\ge1$. Since $\E X_n=1$, H\"older interpolation gives $\E X_n^j\le U_n^{(j-1)/(r-1)}$ for $1\le j\le r$.
+In the expansion of the $r$th power, terms using $s$ distinct copies have expectation at most $U_n^{(r-s)/(r-1)}$. Isolating the $B$ terms using just one copy yields
+\[
+ U_{n+k}\le \rho U_n + (B/a)^r U_n^{(r-2)/(r-1)} .
+\]
+The increasing right hand side is at most $T$ at $U_n=T$ for any $T\ge[(B/a)^r/(1-\rho)]^{r-1}$. Increasing $T$ to include all $U_0,\ldots,U_{k-1}$ gives $U_n\le T$ by induction.
+
+Now choose $C_0\ge \max\{1,T^{1/r},\max_{0\le i<k}\|X_i\|_\infty\}$.
+The asserted moment bounds hold for $j\le r$ at every $n$, and for all $j$ at $n<k$.
+Induct on $n$ for all moments simultaneously. For $j>r$ the multinomial expansion gives
+\[
+ \frac{\E X_{n+k}^j}{j!}\le
+ a^{-j}\sum_{j_1+\cdots+j_B=j}
+ \prod_{i=1}^B\frac{\E X_n^{j_i}}{j_i!}
+ \le C_0^j a^{-j}\binom{j+B-1}{B-1}\le C_0^j .
+\]
+All summation indices are nonnegative. Expanding the exponential and summing finishes the proof.
+\end{proof}
+
+
+\begin{lemma}[Independent thinning]\label{lem:thin}
+Suppose $\mu>1$. Let $G_m(t)$ be the expected maximum length of an ordered list at depth $m$ when each retained cube is further kept independently with probability $e^{-t}$, $t\ge0$.
+There exist constants $C,\alpha>0$ such that
+\[
+ G_m(t)\le C e^{-\alpha t}M_m \qquad (t\ge0,\ m\ge0).
+\]
+\end{lemma}
+\begin{proof}
+Iterating \eqref{eq:mean} with a profitable block and using the positive expectations of $S_s$ for each possible remainder gives constants $a>1$ and $0<c_1\le1$ with
+\begin{equation}\label{eq:lowergrowth}
+ M_{j+r}\ge c_1a^r M_j\qquad(j,r\ge0).
+\end{equation}
+Set $u=2d\log 2$, and choose $0<\alpha<\min\{1/2,2\log(a)/u\}$.
+If $t\ge um$ then $G_m(t)\le2^{dm}e^{-t}\le e^{-t/2}$ by counting all kept cubes. This suffices since $M_m\ge c_1$.
+For any fixed $T>u$, the range $t\le T$ is covered by $G_m(t)\le M_m$ with $C\ge e^{\alpha T}$.
+
+For $T<t<um$ take $r=\lfloor t/u\rfloor\in[1,m-1]$. Generate independent keeping coins for all depth-$m$ cubes, including deleted ones.
+Each level-$(m-r)$ cube has a count of positive coins distributed as $\operatorname{Bin}(2^{dr},e^{-t})$, independent over cubes and independent of $\cF_{m-r}$.
+For each integer $i\ge1$, the probability of at least $i$ positive coins is bounded by $(2^{dr}e^{-t})^i\le e^{-it/2}$ by a union bound.
+Project a maximizing list to its distinct parents at level $m-r$.
+Its length is at most the sum over $i\ge1$ of the number of those parents with at least $i$ positive coins.
+For each $i$ the corresponding sublist is admissible, and the extra indicators of eligibility are independent of the prefix and mutually independent across parents.
+By monotonicity in the keeping probability,
+\[
+ G_m(t)\le\sum_{i\ge1} G_{m-r}(it/2).
+\]
+Induction on $m$ and \eqref{eq:lowergrowth} bound this by
+\[
+ C M_m e^{-\alpha t}
+ \frac{a}{c_1}\,
+ \frac{\exp(-(\log(a)/u-\alpha/2)t)}{1-e^{-\alpha t/2}}.
+\]
+Choose $T$ sufficiently large that the factor after $C M_m e^{-\alpha t}$ is at most one for $t>T$.
+Taking $C\ge\max\{c_1^{-1},e^{\alpha T}\}$ covers the other cases, including $m=0$, and proves the induction.
+\end{proof}
+
+
+\begin{lemma}[Independent weights]\label{lem:weighted}
+Suppose $\mu>1$ and each depth-$m$ cube $Q$ has a nonnegative weight $X(Q)$, independent across cubes and independent of $\cF_m$, satisfying
+$\PP(X(Q)>s)\le C_2 e^{-c_2 s}$ for all $s\ge0$ with $C_2\ge1$, $c_2>0$.
+For the maximum over admissible lists of retained cubes,
+\[
+ \E\max_{\mathcal L}\sum_{Q\in\mathcal L}X(Q)
+ \le \frac{C}{c_2}\big(\log C_2+1/\alpha\big) M_m ,
+\]
+where $C,\alpha$ are from Lemma~\ref{lem:thin}.
+\end{lemma}
+\begin{proof}
+Let $J(s)$ be the maximum length of an admissible list of retained depth-$m$ cubes with $X(Q)>s$.
+For any list $\mathcal L$,
+\[
+ \sum_{Q\in\mathcal L}X(Q)=
+ \int_0^\infty\#\{Q\in\mathcal L:X(Q)>s\}\,ds\le
+ \int_0^\infty J(s)\,ds .
+\]
+The expected value of $J(s)$ is at most $G_m(\max\{0,c_2 s-\log C_2\})$ by independent thinning and monotonicity.
+Integrating the bound of Lemma~\ref{lem:thin} proves the assertion.
+\end{proof}
+
+\begin{proposition}[A formula from finite depths]\label{prop:formula}
+For $\mu>1$, there is a constant $B\ge1$ such that
+\begin{equation}\label{eq:quasi}
+ M_{m+n}\le B M_m M_n\qquad(m,n\ge0).
+\end{equation}
+Consequently
+\[
+ \gamma:=\lim_{n\to\infty}\frac{\log_2 M_n}{n}
+ =\inf_{m\ge1}\frac{\log_2(B M_m)}m,
+ \qquad B^{-1}2^{\gamma n}\le M_n \quad(n\ge1).
+\]
+For each $m\ge1$ with $\E S_m>0$ one has
+\[
+ \frac{\log_2 \E S_m}{m}\le\gamma\le \min\{1,\log_2\mu\}.
+\]
+In particular $\gamma>0$.
+\end{proposition}
+
+\begin{proof}
+On the depth-$m$ cubes put independent weights $X(Q)=H_n(Q)/M_n$ using the suffixes.
+These weights are independent of $\cF_m$.
+For any fine list its projected parents form an admissible list, and its length divided by $M_n$ is at most the sum of $X(Q)$ over those parents.
+The exponential moment in Lemma~\ref{lem:moment} permits Lemma~\ref{lem:weighted} with $C_2=2$, $c_2=1/(2C_0)$, giving \eqref{eq:quasi}.
+Writing $n=jm+s$ with $0\le s<m$ gives
+\[
+ (\E S_m)^j M_s\le M_n\le(B M_m)^j M_s.
+\]
+The upper inequality yields $\limsup_n n^{-1}\log_2 M_n\le\inf_m m^{-1}\log_2(B M_m)$.
+This infimum is at most the corresponding limit inferior since $\log B=o(m)$.
+The lower bound follows from the other inequality, and positivity from Lemma~\ref{lem:profit}.
+Finally $H_n\le\min\{A_d2^n,Z_n\}$ supplies both upper bounds.
+\end{proof}
+
+The constant $B$ is obtainable from a single profitable block. The formula does not assume that the two kinds of lists agree in exponential order.
+
+\begin{lemma}[Small positive values]\label{lem:small}
+If $1<\mu<2^d$, then for some $\alpha,C>0$,
+\[
+ \PP(0<X_n\le u)\le C u^\alpha\qquad(n\ge0,\ 0<u\le1).
+\]
+\end{lemma}
+\begin{proof}
+By $\E X_n=1$, Cauchy--Schwarz and Lemma~\ref{lem:moment}, there is $\varepsilon>0$ with $\PP(X_n\ge1/2)\ge\varepsilon$ for all $n$.
+For $u\le1/4$, take $r=\lfloor\log_\mu(1/(4u))\rfloor$.
+If $r\ge n$, then $u M_n\le u\mu^n\le1/4$, so the event is empty.
+Otherwise $u M_n\le M_{n-r}/4$ by \eqref{eq:mean}.
+Given $\cF_r$, every retained cube independently has probability at least $\varepsilon$ of yielding a list of length at least $M_{n-r}/2$.
+By the lower bound in \eqref{eq:max},
+\[
+ \PP(0<X_n\le u)
+ \le \E\big[\mathbf 1_{\{Z_r>0\}}(1-\varepsilon)^{Z_r}\big]
+ = f^{\circ r}(1-\varepsilon)-f^{\circ r}(0).
+\]
+Both iterates approach $q$ and $f'(q)<1$. For any $f'(q)<\theta<1$, the mean value theorem bounds the difference by $C\theta^r$ after absorbing the finite initial segment into $C$.
+This gives the claim with $\alpha=-\log_\mu\theta>0$. Increase $C$ to cover $u>1/4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fluct}]
+By Lemma~\ref{lem:round},
+\[
+ D_d^{-1} X_n\le Y_n:=L_n/\ell_n\le D_d X_n.
+\]
+The two tail bounds follow from Lemmas~\ref{lem:moment} and~\ref{lem:small}.
+Since $Y_n>0$ on $\cS$, dividing by $\PP(\cS)$ gives
+$\PP(|\log Y_n|\ge t\mid\cS)\le C'e^{-c't}$ for $t\ge0$.
+This bounds the conditional second moment of $\log Y_n$, while the exponential moment of $Y_n$ bounds its conditional second moment. Taking $t$ a sufficiently large multiple of $\log n$ and applying Borel--Cantelli yields the almost sure statement.
+
+For the lower bounds, the preceding proof gives $\PP(X_n\ge1/2)\ge\varepsilon$.
+The probability of $\{Z_n>0\}\cap\cS^c$ tends to zero, so for all large $n$,
+\[
+ \PP(Y_n\ge 1/(2D_d)\mid\cS)\ge\varepsilon/2 .
+\]
+Fix $r=jk$ with $k,a$ from Lemma~\ref{lem:profit}.
+The event $\{Z_r=1\}$ has positive probability, and on it survival is survival of the single remaining subtree. The maximum $H_n$ for $n\ge r$ then equals the maximum in that subtree.
+Consequently
+\[
+ \E[Y_n\mid Z_r=1,\cS]
+ \le\frac{D_d M_{n-r}}{(1-q)M_n}
+ \le \frac{D_d}{(1-q)a^j}.
+\]
+Choose $j$ so that this is at most $1/(8D_d)$. Markov's inequality gives $\PP(Y_n\le1/(4D_d)\mid\cS)\ge \PP(Z_r=1\mid\cS)/2>0$.
+The two intervals have positive separation both before and after taking logarithms.
+Using two independent copies under the conditional law in the variance identity proves the lower bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}, subject to Theorem~\ref{thm:power}]
+Proposition~\ref{prop:formula} and rounding give the mean exponent. Theorem~\ref{thm:fluct} gives the same exponent on survival. The deterministic bound $H_n\le A_d2^n$ and Theorem~\ref{thm:power} imply $\gamma\le1-\delta$.
+At $p=1$ the lattice paths visit respectively $d(N-1)+1$ and $N$ sites, and at $p\le2^{-d}$ the tree dies out almost surely by the generating-function argument.
+
+For $2^{-d}<v\le p\le1$, independently thin each positive label of a parameter-$p$ tree with retention $v/p$. Each mark of a maximizing lattice path chosen before thinning survives with conditional probability $(v/p)^n$. Hence
+\[
+ (v/p)^n\ell_n(p)\le\ell_n(v)\le\ell_n(p).
+\]
+Taking logarithmic rates proves the modulus above threshold. Across threshold use $\gamma(p)\le d+\log_2 p$ for $p>2^{-d}$.
+\end{proof}
+
+\section{A geometric power saving}\label{sec:geometry}
+We now prove Theorem~\ref{thm:power} independently of the moment estimates.
+Dilate space by $N$.
+Represent any selected list for $H_n$ by a piecewise linear path $v:[0,dN]\to\R^d$ with
+\begin{equation}\label{eq:speed}
+ (t-s)/d\le\cinf{v(t)-v(s)}\le t-s\quad(0\le s<t\le dN).
+\end{equation}
+In the orthant interpolate in order, using the coordinate sum as time. Extend to both corners if necessary.
+In space-time interpolate using the time coordinate, continuing vertically before the first and after the last selected time, also beyond the grid.
+Consecutive identical representatives use the same time. In either case \eqref{eq:speed} follows directly.
+
+\subsection{Holes along all nearly straight segments}
+Choose $\ell$ large enough that $K=2^\ell\ge64d$ and
+\begin{equation}\label{eq:K}
+ (3K+1)^d(2K+1)^d
+ \exp\left(-\frac{(1-p)^{2^d}K}{64d}\right)
+ \le 2^{-4(d+2)\ell}.
+\end{equation}
+Such an integer exists since $p<1$.
+Write $J=\lfloor n/\ell\rfloor$ and suppose $J\ge1$. At scale $0\le h<J$ set $R=N/K^h$, $b=R/K$.
+
+For every closed depth-$\ell h$ cube $Q=q+[0,R]^d$ use the finite set of chords
+\[
+ g(t)=a+tu,\quad 0\le t\le R,\qquad
+ \begin{cases}
+ a\in b\Z^d\cap(q+[-R,2R]^d),\\
+ u\in K^{-1}\Z^d\cap[-1,1]^d,\quad \cinf u\ge 1/(2d).
+ \end{cases}
+\]
+At indices $i=0,64d,128d,\ldots<K$ sample the closed cube $g(ib)+[-4b,4b]^d$.
+A sample is \emph{empty} if every closed grid cube in the domain of side $16b$ meeting it has raw label zero. A sample entirely outside the domain is empty.
+Call $Q$ good if every chord has at least one empty sample.
+A point of an empty sample cannot belong to any retained depth-$n$ cube. Indeed the latter has a genealogical ancestor of side $16b$ that would have to meet the sample.
+
+\begin{lemma}\label{lem:holes}
+Except on an event of probability at most $2^{-n}$, every level-$n$ cube has a good genealogical ancestor on at least $J/2$ of the scales $h$.
+\end{lemma}
+\begin{proof}
+Each sample of side $8b$ meets at most $2^d$ closed grid cubes of side $16b$. Its probability of being empty is at least $(1-p)^{2^d}$.
+Distinct sample centers on the same chord have sup distance at least $32b$.
+A grid cube meeting both would force their distance to be at most $4b+16b+4b=24b$.
+Thus along the chord the tests use disjoint sets of labels.
+There are $\lceil K/(64d)\rceil$ samples and at most $(3K+1)^d(2K+1)^d$ chords, so by \eqref{eq:K} the chance of a given cube being bad is at most $2^{-4(d+2)\ell}$.
+
+For a fixed depth-$n$ cube, the events for its ancestors use labels at the distinct positive depths $\ell(h+1)-4\le n$. They are therefore independent without conditioning on retention.
+Taking a union bound over bad sets of scales and the $2^{dn}$ final cubes gives failure probability at most
+\[
+ 2^{dn+J-2(d+2)\ell J}\le 2^{-n},
+\]
+since $n<\ell(J+1)\le 2\ell J$.
+\end{proof}
+
+\subsection{Contraction of a quadratic weight}
+Divide $[0,dN]$ into $d$ intervals of length $N$ and divide each into $K$ children recursively for $J$ generations.
+Give each selected representative time to just one interval at each depth, with ties assigned to the right except at $dN$, which belongs to the last interval. Thus the assigned intervals are nested. An interval is active if it receives any representative.
+For $I$ of length $R$ and its children $I_i$ of length $b$, let $s_I$ be the displacement divided by $R$, and define
+\[
+ W(I)=R(d+1-\|s_I\|_2^2),\qquad
+ V_I=\frac1K\sum_{i=0}^{K-1}\|s_{I_i}-s_I\|_2^2.
+\]
+By \eqref{eq:speed} and the mean identity for velocities,
+\begin{equation}\label{eq:variance}
+ R\le W(I)\le(d+1)R,\qquad
+ W(I)-\sum_i W(I_i)=R V_I.
+\end{equation}
+
+\begin{lemma}\label{lem:loss}
+Suppose $I$ at generation $h<J$ receives a representative from a cube with a good depth-$\ell h$ ancestor $Q$. Then
+\[
+ \sum_{i:\ I_i\text{ active}}W(I_i)\le \rho W(I),
+ \qquad \rho=1-\frac{1}{(d+1)K^2}.
+\]
+\end{lemma}
+\begin{proof}
+If $V_I>K^{-2}$, \eqref{eq:variance} suffices.
+Otherwise write $t_0$ for the left endpoint of $I$ and $x=v(t_0)$. At each child start,
+\[
+ \cinf{v(t_0+ib)-x-ib s_I}
+ \le b\sqrt{iK V_I}\le b
+\]
+by telescoping and Cauchy--Schwarz.
+Since $I$ meets $Q$, \eqref{eq:speed} gives $x\in q+[-R,2R]^d$.
+Round $x$ and $s_I$ to the nearest coordinate multiples of $b$ and $1/K$, respectively.
+The rounded velocity has sup norm at least $1/d-1/(2K)\ge1/(2d)$.
+The resulting chord from the family of $Q$ differs from $x+ts_I$ by at most $b/2+R/(2K)=b$ in sup norm throughout $[0,R]$.
+At an empty sample $i$, the full child path on $I_i$ therefore lies within $b+b+b=3b$ of the sample center, using the upper bound of \eqref{eq:speed} for motion within the child.
+This child is inactive. Its weight is at least $b$, which again gives the asserted loss.
+\end{proof}
+
+On the event of Lemma~\ref{lem:holes}, call a parent contracting if the inequality in Lemma~\ref{lem:loss} holds. Multiply each active interval's weight by $\rho^{-r}$, with $r$ the number of its contracting strict ancestors.
+The sum of these adjusted weights over active children does not exceed the parent's adjusted weight, by definition at a contracting parent and by \eqref{eq:variance} elsewhere.
+Every active leaf has at least $J/2$ contracting ancestors, by following any one of its assigned representatives. Hence
+\[
+ \sum_{I\text{ active leaf}} W(I)\le d(d+1)N\rho^{J/2}.
+\]
+A time interval of unit length meets at most $3^d$ closed unit grid cubes, since its range in each coordinate has length at most one. Every leaf has integer length and therefore accounts for at most $3^d|I|$ representatives from distinct cubes.
+This works simultaneously for all lists. In particular
+\[
+ H_n\le 3^d d(d+1)2^n \rho^{J/2}
+ \le 3^d d(d+1)2^{n-J/(2(d+1)K^2)} .
+\]
+With $\eta=1/(4\ell(d+1)K^2)$, this proves for all large $n$ that
+\begin{equation}\label{eq:firsttail}
+ \PP(H_n>2^{(1-\eta)n})\le 2^{-n}.
+\end{equation}
+
+\subsection{Amplifying the tail}
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Set $m=\lfloor n/(2(d+1))\rfloor$, $k=n-m$. At depth $m$ call a cube exceptional if $H_k(Q)>2^{(1-\eta)k}$, ignoring its own retention.
+These events are independent and have probability at most $2^{-k}$ by \eqref{eq:firsttail}.
+With $r=\lfloor2^{m/2}\rfloor+1$, the probability of $r$ or more exceptional cubes is bounded by
+\[
+ \binom{2^{dm}}{r}2^{-kr}
+ \le 2^{-(n-(d+1)m)r}
+ \le 2^{-nr/2}\le \exp(-2^{cn}),\qquad
+ c=\frac{1}{4(d+1)}
+\]
+for large $n$.
+Otherwise at most $2^{m/2}$ exceptional cubes can contribute, and at most $A_d2^m$ parents in total can appear in any list, by Lemmas~\ref{lem:round} and~\ref{lem:block}. Thus
+\[
+ H_n\le A_d2^n(2^{-\eta k}+2^{-m/2})\le 2^{(1-\delta)n},
+ \qquad \delta=\min\{\eta/4,1/(8(d+1))\},
+\]
+for large $n$ as claimed.
+\end{proof}
+
+\begin{corollary}[Intersections and directed crossings]\label{cor:cross}
+Let $0\le p<1$. Almost surely on survival, simultaneously for all directed curves $P$ of either fixed family,
+\[
+ \overline{\dim}_{\rm B}(E\cap P)\le\gamma<1.
+\]
+In particular no nonconstant directed curve lies in $E$ when $p<1$.
+At level $n$, even a fully retained directed lattice segment has at most $2^{(1-\delta)n}$ vertices except with probability at most $\exp(-2^{cn})$ for large $n$.
+\end{corollary}
+\begin{proof}
+Every intersection is covered by at most $H_n$ cubes of side $2^{-n}$. Apply rounding and Theorem~\ref{thm:growth}.
+A nonconstant continuous path has a coordinate projection containing a nondegenerate interval and therefore upper box dimension at least one.
+For the finite statement the vertices of any directed segment form an admissible list.
+\end{proof}
+
+
+\begin{corollary}[Uniformity over bi-Lipschitz arcs]\label{cor:bi}
+Fix $0<a\le1$.
+Theorem~\ref{thm:power}, with constants allowed to depend also on $a$, holds for the maximum $T_n$ over all maps $v$ of arbitrary compact intervals into $\R^d$ satisfying
+\[
+ a|s-t|\le\cinf{v(s)-v(t)}\le |s-t|.
+\]
+Excursions outside the unit cube are allowed.
+\end{corollary}
+\begin{proof}
+This maximum over attainable integer counts is measurable since the labels through level $n$ take finitely many values.
+Dilate space and time by $N$, trim to the closed time hull of visits to $[0,N]^d$, and translate its start to zero, ignoring paths with no visits.
+The resulting interval $[0,T]$ has $T\le N/a$. Extend constantly to $D N$ for $D=\lceil1/a\rceil$, choosing representatives only at original visit times.
+The upper speed bound is preserved, so $T_n\le 3^d D 2^n$ deterministically.
+
+In the hole argument replace the sample spacing $64d$ by $b_0=\lceil64/a\rceil$ also in \eqref{eq:K}, take $K\ge b_0$, and admit rounded velocities with sup norm at least $a/2$.
+The same separation and probability estimates apply. Use $D$ roots.
+At generation $h$ flag a parent if it receives a representative having a good ancestor at that scale.
+On parents contained in $[0,T]$, a flag implies contraction exactly as in Lemma~\ref{lem:loss}.
+There is at most one active parent at that generation not contained in $[0,T]$, including when $T$ is a partition point.
+Let $F_h$ denote the sum of adjusted active weights at generation $h$, now counting flagged strict ancestors for the adjustment.
+For that one possible extra parent apply just \eqref{eq:variance}, giving
+\[
+ F_{h+1}\le F_h+(\rho^{-1}-1)(d+1)N(K\rho)^{-h}.
+\]
+Indeed its unadjusted weight is at most $(d+1)NK^{-h}$ and it has at most $h$ flagged ancestors.
+Since $K\rho>1$, this gives $F_J\le C N$. Every active leaf still has at least $J/2$ flagged ancestors on the event of Lemma~\ref{lem:holes}.
+Thus \eqref{eq:firsttail} holds with $T_n$ and the new $K$.
+
+For amplification, rescale the entire original arc in space and time relative to each visited parent. All visits to that parent together contribute at most the corresponding local $T_k$, because arcs may leave and reenter. There are at most $3^d D2^m$ visited parents, and the local maxima are independent when parent retention is ignored. The same exceptional-cube count proves the assertion.
+\end{proof}
+
+\section{What can contract at each dyadic level?}\label{sec:weights}
+The geometric proof loses weight at a positive fraction of widely spaced scales.
+One can also obtain a deterministic contraction factor at every single dyadic level if the weight may use the future configuration and the upper bound is imposed at the roots.
+The distinction from a uniform bound at every interval is essential.
+
+Work with $2^{-d}<p<1$ in the original unit cube. Use full orthant paths parametrized by coordinate sum on $[0,d]$, or space-time graphs on $[0,1]$.
+Split the time domain into unit roots and bisect each successively.
+A closed interval $I$ of generation $j$ is active if the corresponding path segment meets a retained depth-$j$ cube. Activity passes to ancestors.
+Write $\mathcal A_j$ for the active intervals and $|I|$ for length.
+
+\begin{proposition}\label{prop:weights}
+For any $1<\lambda<2^{1-\gamma}$ there are nonnegative weights $V(I)$ such that on an event of probability one, simultaneously over all these paths,
+\[
+ V(I)\ge |I|\quad\text{on active intervals},\qquad
+ \sum_{I'\text{ child of }I}V(I')\le \lambda^{-1}V(I).
+\]
+The total weight of the roots is bounded by a common random variable having a finite exponential moment.
+Almost surely on survival there are no weights with the same properties for any $\lambda>1$ and with $V(I)\le C|I|$ uniformly over active intervals and paths, even for a finite random $C$.
+\end{proposition}
+\begin{proof}
+For an interval of generation $j$ set
+\[
+ V(I)=\sum_{k\ge j}\lambda^{k-j}
+ \sum_{\substack{J\in\mathcal A_k\\J\text{ descends from }I}}|J|,
+\]
+including $I$ itself when active. The child sum equals
+$\lambda^{-1}(V(I)-|I|\mathbf1_{\{I\in\mathcal A_j\}})$ by grouping terms by genealogical child.
+Each retained depth-$k$ cube meeting the path can account for at most $d+2$ active time cells, since its time projection has length at most $d2^{-k}$, counting both endpoint contacts.
+Thus the sum of root costs is bounded by
+\[
+ U=(d+2)\sum_{k\ge0}(\lambda/2)^k H_k,\qquad
+ A:=\E U=(d+2)\sum_{k\ge0}(\lambda/2)^k M_k<\infty
+\]
+by Proposition~\ref{prop:formula}. Jensen's inequality with weights $(d+2)(\lambda/2)^k M_k/A$ and Lemma~\ref{lem:moment} gives $\E e^{U/(2C_0 A)}\le2$.
+This bound does not require independence between scales.
+
+For the obstruction, fix $h\ge1$. Almost surely on survival there exist retained cubes with all descendants through the next $h$ levels retained.
+Indeed the probability of survival and no such cube at generation $m$ is at most $f^{\circ m}(1-b)-f^{\circ m}(0)\to0$, where $b>0$ is the probability of complete retention for $h$ levels. Take the countable intersection over $h$.
+
+Inside such a cube $Q=z+[0,R]^d$, $R=2^{-m}$, take a path segment on an aligned time interval $I$ of length $R$.
+In the orthant start at $z$ at time $\sum_i z_i$ and use velocity $(1/d,\ldots,1/d)$. In space-time take a vertical line through the spatial center from time $z_d$ to $z_d+R$.
+These segments extend to admissible full paths, and every descendant time cell through $h$ generations is active.
+The proposed local bounds and contraction would yield
+\[
+ |I|\le\sum_{J\text{ at distance }h\text{ below }I}V(J)
+ \le \lambda^{-h} V(I)\le C\lambda^{-h}|I|,
+\]
+which fails for large $h$.
+\end{proof}
+
+The threshold is optimal away from equality. If the root cost were uniformly finite for $\lambda>2^{1-\gamma}$, iteration would give $|\mathcal A_n|\le U(2/\lambda)^n$ for every path.
+A unit-speed time cell at level $n$ meets at most $3^d$ cubes of that level, so $H_n\le3^d U(2/\lambda)^n$ by extending any ordered list to a full path, contradicting the growth exponent on survival.
+
+\section{Bounds and endpoint conventions}\label{sec:boundary}
+
+\subsection{A lower bound for the orthant exponent}
+If $\mu>1$, then
+\[
+ \gamma_{\rm orth}(p,d)\ge
+ \max\left\{1+\log_2 p,\frac{d+\log_2 p}{2^{d-1}}\right\}.
+\]
+The first bound follows already by scoring a fixed lattice path in expectation.
+To see the second, for each of the $b=2^{d-1}$ sign choices $\sigma\in\{-1,1\}^d$ with $\sigma_1=1$, order the retained indices by the coordinate order of $(\sigma_i a_i)_i$.
+Write $R_\sigma$ for the maximum chain length and assign each retained index its longest chain length ending there.
+Any two distinct indices are comparable for at least one sign choice, including ties in some coordinates. Hence their vectors of assigned ranks are different, giving
+$Z_n\le\prod_\sigma R_\sigma$.
+Reflection preserves the dyadic tree law and any ordinary chain extends to a lattice path.
+The arithmetic-geometric mean inequality therefore gives
+$\ell_n\ge\E Z_n^{1/b}$.
+
+Conditioning on $Z_n$ yields
+$\E Z_{n+1}^2=\mu^2\E Z_n^2+\mu(1-p)\mu^n$.
+Thus $\sup_n \E Z_n^2/\mu^{2n}\le1+(1-p)/(\mu-1)$ and
+$\inf_n\PP(Z_n\ge\mu^n/2)>0$ by Cauchy--Schwarz.
+Taking exponential rates gives the bound.
+
+\subsection{The half-open box convention in the plane}
+Use independent dyadic unit trees throughout the plane with labels at positive depths as in \cite[Section~2.3]{GGJ}.
+Under the half-open box convention of \cite[Definitions~2.2--2.3]{GGJ}, a path from the box containing $(0,0)$ to the box containing $(1,1)$ runs to index $(N,N)$.
+Write $\widehat L_n$ for this score maximum, $U_n,V_n$ for the numbers of retained sites on the row $(i,N)$ and column $(N,i)$, $0\le i<N$, and $C_n$ for the corner mark at $(N,N)$.
+The row and column exclude the corner.
+A path can visit at most one of these two outer edges before reaching the corner.
+The interior portion extends to a corner-to-corner interior path, and conversely an interior optimizer can be completed to $(N,N)$. Either edge can also be traversed in full. Hence
+\[
+ C_n+\max\{L_n,U_n,V_n\}\le\widehat L_n
+ \le C_n+L_n+\max\{U_n,V_n\}.
+\]
+Each edge is a branching process with offspring $\operatorname{Bin}(2,p)$ rooted in an adjacent unit square. The corner has probability $p^n$ of being marked, so it eventually vanishes for $p<1$.
+
+For $p\le1/2$ both edges die out almost surely. For $p>1/2$ each edge on its own survival has exponent $\log_2(2p)$.
+Indeed the preceding second-moment calculation for the population applies with mean $2p$, giving the uniform probability of achieving half its mean used in Lemma~\ref{lem:small}.
+The proof of that lemma applies verbatim to this population, since it is the sum of the surviving prefix populations' descendant counts, with mean $(2p)^n$. Together with Markov's inequality for the upper tail this gives the exponent by Borel--Cantelli.
+The planar lower bound $\gamma_{\rm orth}\ge(2+\log_2 p)/2$ is strictly greater than $\log_2(2p)$ when $p<1$.
+Consequently $\widehat L_n$ has exponent $\gamma_{\rm orth}$ on interior survival.
+On interior extinction the score eventually vanishes unless one of the edge trees survives, in which case its exponent is $\log_2(2p)$.
+This explains the need to specify the region on which survival is conditioned.
+The power saving also holds for $\widehat L_n$ by bounding the score by the sum of the four unit-square maxima and applying Theorem~\ref{thm:power} with slightly smaller constants.
+
+\subsection{Prescribed space-time endpoints}
+For space-time paths one may impose the parity of the coordinate sum, which is conserved by each step.
+Both parities have the same exponent on survival, simultaneously in every surviving dyadic cube. To prove this, take a maximizing path at depth $n-1$ and replace each of its sites $z$ by $2z+w$ for one fixed $w\in\{0,1\}^d$ of the desired parity.
+Consecutive new sites can be joined by two legal steps inside the grid, and the path extends to all time layers. Conditional on $\cF_{n-1}$ the number of its selected marks is binomial with parameters $L_{n-1},p$.
+By Chebyshev's inequality the chance of fewer than $pL_{n-1}/2$ successes together with $L_{n-1}\ge 2^{\gamma n/2}$ is $O(2^{-\gamma n/2})$.
+Borel--Cantelli and Theorem~\ref{thm:growth} now give the claim for $2^{-d}<p<1$, since there are countably many cubes.
+
+Let $A_n,B_n$ be legal space-time endpoints in the grid, joined by at least one directed path, with $A_n/N\to A$, $B_n/N\to B$.
+Write $y\ll z$ when $z-y$ belongs to the interior of the space-time cone.
+On the event that $E$ meets $\{y:A\ll y\ll B\}$, the maximum score from $A_n$ to $B_n$ has exponent $\gamma$ almost surely.
+Indeed an intersection point belongs to an infinite retained lineage, by finite branching, and a sufficiently small cube of this lineage lies wholly in the open double cone. All its sites have strict slack from both endpoint constraints for large $n$.
+Use the path of the required parity inside that fixed surviving cube and join to the prescribed endpoints by the shortest-route and two-step-return construction in Lemma~\ref{lem:round}.
+The unrestricted maximum gives the upper bound.
+This suffices even if the point lies on the spatial boundary of the unit cube. The argument makes no assertion when only the boundary of the double cone is hit.
+
+
+\section{Sharp normalization in the plane}\label{sec:strict}
+
+\begin{theorem}\label{thm:strict}
+In total dimension two, for either of the two path families and $1/4<p<1$,
+\[
+ \E S_n\asymp M_n\asymp \ell_n\asymp 2^{\gamma n},\qquad
+ \gamma=\sup_{n\ge1}\frac{\log_2\E S_n}{n}.
+\]
+In particular the conditional laws on survival of $\log_2 L_n-\gamma n$ have uniformly exponential tails in both directions.
+\end{theorem}
+
+\begin{proof}
+Use the two integer forms $(F_1,F_2)=(x,y)$ for the orthant and $(t+x,t-x)$ for space-time. On indices use the strict order in which both forms must increase strictly. Let $T_n$ denote the maximum length in this order on the retained indices. For the orthant such a chain is already ordered for arbitrary representatives. For space-time keep every second site so that both forms increase by at least two, compensating for the range of each form on a unit square. In particular $T_n\le2S_n$.
+
+Assign to each retained index its longest strict chain length ending there. Within each rank, sort by increasing $F_1$, breaking ties by decreasing $F_2$. Then $F_2$ is nonincreasing by incomparability. Reflecting the second coordinate in the orthant, or exchanging $x$ and $t$ in space-time, converts this into a weakly ordered list of representatives, using the lower corners after transformation. The transformed tree has the original law. Thus
+\[
+ Z_n\le T_n H'_n\le 2S_n H'_n
+\]
+for a variable $H'_n$ with the law of $H_n$. By the second moment of the branching population, $Z_n\ge(4p)^n/2$ with probability bounded below uniformly in $n$. Indeed $\E Z_n^2/(4p)^{2n}\le1+(1-p)/(4p-1)$ by conditioning on one generation. By Theorem~\ref{thm:power}, $H'_n\le2^{(1-\delta)n}$ with probability tending to one. It follows that $\E S_n\ge c(2p\,2^\delta)^n$ for all large $n$. Combined with the profitable block when $2p\le1$, this gives a fixed $k$ with $a=(\E S_k)^{1/k}>\max(1,2p)$. Using \eqref{eq:mean} also at each remainder,
+\begin{equation}\label{eq:strictbase}
+ M_m\ge c a^j M_{m-j}\qquad(0\le j\le m).
+\end{equation}
+
+Fix $\max(1,2p)<b<a$. Let $W_j$ be the maximum number of retained depth-$j$ indices on any one level line of either form. We claim
+\begin{equation}\label{eq:line}
+ \PP(W_j> s b^j)\le C e^{-c s}\qquad(s\ge0,\ j\ge0).
+\end{equation}
+For a fixed line, group $h$ levels at a time. In any parent square at a block boundary, at most $C 2^h$ of the next block's subsquares can meet the line, by projection onto one axis (a boundary contact is allowed). Their number retained below a retained parent has mean at most $C(2p)^h$ and is at most $4^h$. Choose $\max(1,2p)<b'<b$ and then $h$ large so this mean is strictly less than $(b')^h$. For all lines and parent positions, there is a common $u_0>0$ such that for $0\le u\le u_0$ the offspring count $Y$ thus satisfies $\E e^{uY}\le\exp((b')^h u)$, by the common bounded support. Descendants in distinct parents are independent. Applying this bound successively to the number of retained intersecting closed squares gives an exponential moment bounded by $e^{u_0}$ after normalization by $(b')^{rh}$ at depth $rh$, with parameter $u_0$. For the last incomplete block allow a factor $4^h$. At depth $j$ there are $O(2^j)$ possible lines through indices. Hence for $s\ge1$ a union bound gives $C 2^j\exp(-c s (b/b')^j)$, which implies \eqref{eq:line} after adjusting constants.
+
+Take a maximizing lattice path at depth $m$ and list its retained indices in order. Both forms are nondecreasing. Beginning at the first index, continue a run until just before the first later index at which both forms have strictly increased from the start of this run. Begin the next run there and repeat. The starts form a strict chain, and in each run at least one form stays constant by monotonicity. Write $D$ for the sup diameter of a run in index units. Runs with $D<2^J$ have total length at most $C2^J T_m$, since they lie on lines.
+
+Group the other runs by $2^{j-1}\le D<2^j$, with $J<j\le m$. Each depth-$(m-j)$ parent contains indices from at most a constant number of these runs. Indeed the intervals spanned by the runs in coordinate sum (in time for space-time) have disjoint interiors and lengths at least $2^{j-1}$, and for a given parent they intersect a common interval of length at most $2^{j+1}$. Each run contributes at most $W_j(Q)$ indices to parent $Q$, with the line count computed using only that parent's descendant labels. The distinct visited parents form an ordered list by projection, using the first fine representative in each parent. The weights $W_j(Q)/b^j$ are independent of the prefix and one another, with a uniform exponential tail by \eqref{eq:line}. Lemma~\ref{lem:weighted} therefore bounds the expected total length in this group by $C b^j M_{m-j}$.
+
+Using \eqref{eq:strictbase} and rounding, we obtain
+\[
+ M_m/D_2\le \ell_m\le C 2^J\E S_m+C M_m\sum_{j>J}(b/a)^j.
+\]
+Take $J$ fixed sufficiently large to absorb the last term. Thus $\E S_m\ge c M_m$ uniformly. By \eqref{eq:mean} and \eqref{eq:quasi},
+$c M_m M_n\le M_{m+n}\le B M_m M_n$. Iterating on multiples of $m$ and taking the exponential rate gives $B^{-1}2^{\gamma m}\le M_m\le c^{-1}2^{\gamma m}$. The formula for $\gamma$ follows from \eqref{eq:mean} and comparability. The final assertion follows from Theorem~\ref{thm:fluct}.
+\end{proof}
+
+\section{Uniform tail estimates and deviation rates}\label{sec:rates}
+Throughout this section $2^{-d}<p<1$. Constants in comparison bounds may depend on $d,p$ and the chosen path family.
+There are constants $1<a<b<2$, $0<c_1\le1\le C_1$ such that
+\begin{equation}\label{eq:ratio}
+ c_1 a^r M_j\le M_{j+r}\le C_1 b^r M_j
+ \qquad(j,r\ge0).
+\end{equation}
+Indeed, choose $b\in(2^\gamma,2)$.
+The upper bound follows from $M_{j+r}\le B M_r M_j$ and $\log_2(B M_r)/r\to\gamma$.
+For the lower bound, iterate a profitable block of length $k$ and handle the remainder $s<k$ by \eqref{eq:mean} with $\E S_s>0$.
+One may use $a=(\E S_k)^{1/k}\le 2^\gamma$.
+
+For a real threshold $t$ define
+\begin{align*}
+ m_-(n,t)&=\min\{0\le m\le n:M_{n-m}\le t\} &&(1\le t\le M_n),\\
+ m_+(n,t)&=\min\{0\le m\le n:2^m M_{n-m}\ge t\} &&(M_n\le t\le 2^n).
+\end{align*}
+Both defining sets are nonempty in their stated ranges by $M_0=1$.
+These are first hitting indices, requiring no monotonicity of the finite means.
+
+\begin{proposition}\label{prop:tails}
+There are constants $c,C>0$ and $K_0>1$ such that uniformly in $n,t$,
+\begin{align}
+ c\,\tau^{m_-}\le \PP(L_n\le t\mid\cS)
+ &\le C\,\tau^{m_-} &&(1\le t\le M_n),\label{eq:uniformleft}\\
+ \exp(-C 2^{m_+})\le \PP(L_n\ge t\mid\cS)
+ &\le \exp(-c 2^{m_+}) &&(K_0 M_n\le t\le 2^n).\label{eq:uniformright}
+\end{align}
+\end{proposition}
+
+\begin{proof}[Proof of \eqref{eq:uniformleft}]
+Let $F_r=f^{\circ r}$.
+For any fixed $0<z<1$, the endpoint orbits from $0$ and $z$ approach $q$ geometrically by the argument in Lemma~\ref{lem:small}.
+All intervening orbits are sandwiched between them.
+The chain rule and the bounded derivative of $\log f'$ on $[0,1]$ therefore give
+\[
+ \sup_{r\ge1,\ 0\le s\le z}
+ |\log F_r'(s)-r\log\tau|
+ \le C\sum_{i\ge0}\sup_{0\le s\le z}|F_i(s)-q|<\infty.
+\]
+Thus
+\begin{equation}\label{eq:pgf}
+ \PP(Z_r=1)=F_r'(0)\asymp \tau^r,\qquad
+ F_r(z)-F_r(0)\asymp_z\tau^r
+\end{equation}
+by evaluation and integration, respectively. The notation $\asymp$ denotes bounds above and below by positive constant multiples.
+
+Set $m=m_-(n,t)$, $j=n-m$. Fix $h$ large enough that $c_1a^h>\max\{2D_d,2/(1-q)\}$.
+For the upper bound we may suppose $m>h$, increasing the constant for bounded $m$.
+By minimality $M_{j+1}>t$, so $M_{j+1+h}>2D_d t$.
+Cut the tree at level $r=m-1-h$.
+Each retained cube independently given $\cF_r$ has probability at least $\varepsilon>0$ of giving a list of length at least $M_{n-r}/2$, which would imply $L_n>t$ by rounding.
+As in Lemma~\ref{lem:small}, the conditional probability in \eqref{eq:uniformleft} is at most
+$(F_r(1-\varepsilon)-F_r(0))/(1-q)\le C\tau^m$.
+
+For the lower bound cut instead at $r=\min(n,m+h)$ and require $Z_r=1$.
+On this event survival depends only on the single remaining subtree.
+If $r=n$, then $L_n=1$.
+Otherwise $M_{n-r}\le t/(c_1a^h)<(1-q)t/2$, so given that the remaining subtree survives, Markov's inequality gives probability at least $1/2$ of $H_n\le t$.
+Since $\PP(Z_r=1\mid\cS)=\PP(Z_r=1)$, \eqref{eq:pgf} proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:uniformright}]
+Let $m=m_+(n,t)$.
+At an arbitrary level $r$ every list of representatives projects to a list covered by at most $D_d$ lattice paths, using one path for each color in the proof of Lemma~\ref{lem:round}.
+There are at most $\exp(C_d 2^r)$ such path tuples, since each path has at most $2^{dr}$ possible starts, at most $d2^r$ steps and at most $2d$ choices per step.
+Each union $U$ of a tuple has at most $A_d2^r$ sites.
+Keeping each distinct parent only once in the sum yields
+\[
+ H_n\le \max_U \sum_{Q\in U} H_{n-r}(Q).
+\]
+For a fixed $U$ the summands are independent. Lemma~\ref{lem:moment}, exponential Markov and a union bound imply
+\[
+ \PP(L_n\ge t\mid\cS)
+ \le(1-q)^{-1}\exp\left(C_2 2^r-\frac{t}{2C_0 M_{n-r}}\right).
+\]
+Take $h\ge1$ fixed and sufficiently large.
+By \eqref{eq:ratio}, choosing $K_0>c_1^{-1}(2/a)^h$ guarantees $m>h$.
+Set $r=m-h$.
+The strict inequality at $m-1$ and \eqref{eq:ratio} give
+\[
+ \frac{t}{M_{n-r}}>
+ \frac{2^{m-1}M_{n-m+1}}{M_{n-m+h}}
+ \ge C_1^{-1}(2/b)^{h-1}2^r .
+\]
+Taking $h$ large enough to absorb $C_2$ and the fixed survival factor gives the upper bound since $b<2$.
+
+For the reverse inequality, Lemma~\ref{lem:small} supplies $u_0,b_0>0$ such that
+\[
+ \PP(\cS,\ H_i\ge u_0 M_i)\ge b_0
+ \qquad(i\ge0).
+\]
+Choose another sufficiently large fixed integer $h$ and first suppose $r=m+h\le n$.
+At depth $r$ take a prescribed list of at least $c_d2^r$ completely ordered cubes, with $c_d=1/(d+1)$.
+For the orthant use the main diagonal, and for space-time use one spatial index and every $(d+1)$st time index.
+At each depth $i\le r$ these cubes have at most $2^i$ distinct ancestors. Thus fewer than $2^{r+1}$ positive-depth labels suffice to retain the entire list.
+Require those labels and require that each chosen subtree survives and yields a score $H_{n-r}(Q)\ge u_0M_{n-r}$.
+Independence gives probability at least $p^{2^{r+1}}b_0^{2^r}$.
+On this event survival holds and concatenation gives
+\[
+ L_n\ge D_d^{-1}c_d 2^r u_0 M_{n-r}
+ \ge \frac{c_d u_0}{D_d C_1}(2/b)^h\,2^m M_{n-m}
+ \ge t
+\]
+for sufficiently large $h$ by \eqref{eq:ratio}.
+
+If $n<m+h$, require all sites on one fixed lattice path to be retained and a single site on it to have a surviving subtree.
+Its level-$i$ ancestors admit ordered representatives, so there are at most $A_d2^i$ of them by the deterministic bound in Lemma~\ref{lem:round} applied to a full configuration.
+This costs at most $2A_d 2^n$ labels and one independent survival event. It gives $L_n\ge 2^n\ge t$.
+Since $2^n\le 2^h2^m$ in this case, both constructions give the stated lower bound after conditioning.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rates}]
+Set $t=2^{xn}$. In the lower range $0\le x<\gamma$ the index $m=m_-(n,t)$ is positive for large $n$.
+By minimality $M_{n-m}\le t<M_{n-m+1}\le\mu M_{n-m}$.
+In the upper range $\gamma<x\le1$ we eventually have $t\ge K_0 M_n$ and $m=m_+(n,t)>0$.
+Here
+\[
+ 2^{m-1} c_1 a M_{n-m}\le 2^{m-1}M_{n-m+1}<t\le 2^m M_{n-m}.
+\]
+Since $\log_2 M_j=\gamma j+o(n)$ uniformly for $0\le j\le n$, these two comparisons give $m_-/n\to1-x/\gamma$ and $m_+/n\to(x-\gamma)/(1-\gamma)$, respectively.
+Now apply Proposition~\ref{prop:tails}.
+\end{proof}
+
+
+\begin{corollary}[Planar tail powers]\label{cor:planartails}
+In either planar model with $1/4<p<1$, put $\kappa=-(\log_2\tau)/\gamma$ and $Y=L_n/2^{\gamma n}$.
+There are constants $c,C>0$, $u_0>1$ such that
+\begin{align*}
+ c u^\kappa \le\PP(Y\le u\mid\cS)&\le C u^\kappa
+ &&(2^{-\gamma n}\le u\le1),\\
+ \exp(-C u^{1/(1-\gamma)})\le\PP(Y\ge u\mid\cS)
+ &\le \exp(-c u^{1/(1-\gamma)})
+ &&(u_0\le u\le2^{(1-\gamma)n}).
+\end{align*}
+\end{corollary}
+\begin{proof}
+Set $t=u2^{\gamma n}$. When $1\le t\le M_n$, the comparison of $M_{n-m_-}$ with $t$ and Theorem~\ref{thm:strict} yield
+$2^{-\gamma m_-}\asymp u$.
+If $M_n<t\le2^{\gamma n}$, then $u$ is bounded below and \eqref{eq:uniformleft} at $M_n$ gives a positive constant lower bound when $M_n\ge1$.
+The finitely many depths with $M_n<1$ are covered by the event $Z_n=1$ on survival.
+For the upper range choose $u_0$ large enough that $t\ge K_0 M_n$.
+Then $2^{m_+} M_{n-m_+}\asymp t$ implies
+$2^{(1-\gamma)m_+}\asymp u$.
+Inserting these bounds in Proposition~\ref{prop:tails} proves the result.
+\end{proof}
+
+
+\section{The maximum dimension of a directed intersection}\label{sec:dim}
+For either cone put
+\[
+ \sigma=\sup_{k\ge1}\frac{\log_2 \E S_k}{k}.
+\]
+In the supercritical regime $0<\sigma\le\gamma$ by Lemma~\ref{lem:profit} and Proposition~\ref{prop:formula}.
+
+\begin{theorem}\label{thm:dim}
+If $2^{-d}<p<1$, almost surely on survival there exists a directed curve $P$ such that
+\[
+ \sigma\le\dim_{\rm H}(E\cap P)
+ \le\overline{\dim}_{\rm B}(E\cap P)\le\gamma.
+\]
+In dimension two the maximum Hausdorff dimension over directed curves is therefore exactly $\gamma$, attained by a single curve. This holds for both path families.
+\end{theorem}
+
+\begin{proof}
+Fix $k$ with $a:=\E S_k>1$.
+Inside a retained root choose a completely ordered list of length $S_k$ in the next $k$ levels with a deterministic tie-break.
+Repeat inside each selected cube.
+The numbers $Y_r$ of selected cubes at generation $r$ form a branching process with bounded offspring distributed as $S_k$, since each choice uses only fresh labels.
+Its compact limit set is totally ordered by $\preceq$. Indeed any two limit points have infinite genealogies by finite branching, and the first distinct siblings order all later descendants.
+
+We give the dimension argument to include shared faces.
+Let $W_r=Y_r/a^r$, with $Y_0=1$, and let $v$ denote the offspring variance.
+Conditioning on generation $r$ gives
+\[
+ \E (W_{r+1}-W_r)^2=v a^{-r-2}.
+\]
+Thus $\sum_r\E |W_{r+1}-W_r|<\infty$, and $W_r$ converges almost surely and in $L^1$ to a variable $W$ with $\E W=1$.
+In particular $\PP(W>0)>0$.
+The limit has all positive integer moments. Indeed $W_{r+1}$ is bounded above by $a^{-1}$ times a sum of $2^{dk}$ independent copies of $W_r$ obtained below all possible depth-$k$ cubes.
+The moment induction of Lemma~\ref{lem:moment} applies with generation increment one, followed by Fatou's lemma.
+
+Define $W(Q)$ by the same construction below every potential cube at depth $kr$ using its raw suffix labels.
+For any $\varepsilon>0$, a union bound over the $2^{dkr}$ cubes and Markov's inequality with integer order $j>d/\varepsilon$ imply
+\[
+ \max_{Q\text{ at depth }kr} W(Q)\le C_\varepsilon 2^{\varepsilon kr}
+ \quad\text{almost surely for all }r,
+\]
+by Borel--Cantelli, with a finite random constant.
+On $\{W>0\}$ assign each selected cylinder at generation $r$ mass $a^{-r}W(Q)/W$. The masses are consistent by the branching recursion, simultaneously for all nodes.
+This defines a probability measure on infinite genealogies, equivalently by successively choosing children in proportion to their masses.
+Map each genealogy to the unique point of its nested closed cubes.
+Any sup ball of radius $2^{-kr}$ meets at most $4^d$ closed cubes of that side. The image measure of this ball is thus at most
+\[
+ \frac{4^d C_\varepsilon}{W}\,
+ (2^{-kr})^{(\log_2 a)/k-\varepsilon}.
+\]
+The same bound up to a fixed factor holds at intermediate radii. Summing over covers and then sending rational $\varepsilon$ down to zero gives Hausdorff dimension at least $(\log_2 a)/k$.
+
+We next make the positive-probability construction available wherever the original tree survives.
+For any event of probability $b>0$ defined by the descendants of a retained root, the probability that the tree survives and no retained depth-$m$ cube has this event is at most
+\[
+ f^{\circ m}(1-b)-f^{\circ m}(0)\longrightarrow0
+\]
+by independence before conditioning on survival.
+Thus almost surely on survival some retained cube has the event.
+Apply this observation to the positive-mass construction for every eligible $k$.
+Apply it also to the event that a fixed completely ordered pair of descendant cubes is retained and both descendants have infinite surviving subtrees.
+Such a pair exists at a fixed finite depth by the construction in Lemma~\ref{lem:profit}, and that event has positive probability.
+By countability both conclusions hold simultaneously inside every surviving dyadic cube.
+
+Starting in the unit cube, take two such ordered surviving descendants.
+Reserve the first and split the second in the same manner, iterating forever.
+This produces a sequence of surviving cubes ordered for arbitrary representatives.
+Within the reserved cubes realize the compact sets for successive values of $k$ with $(\log_2 \E S_k)/k$ approaching $\sigma$.
+The closure of their union is a compact subset of $E$ totally ordered by the closed cone, with dimension at least $\sigma$.
+On this set the coordinate sum in the orthant, or the time coordinate in space-time, is injective and has a Lipschitz inverse by \eqref{eq:speed}. Interpolate this inverse linearly across gaps and extend to a full directed curve by joining the corners or continuing vertically.
+Corollary~\ref{cor:cross} gives the upper bound. Theorem~\ref{thm:strict} gives $\sigma=\gamma$ in the plane.
+\end{proof}
+
+\paragraph{Further questions.}
+We leave open a closed form for $\gamma$, two-sided bounds on $M_n/2^{\gamma n}$ in higher dimensions, and convergence in law of $L_n/\ell_n$ on survival.
+
+
+\section*{Acknowledgments}
+
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The Brain held the author's earlier papers, the arguments, the calculations and the objections raised in the checks, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+
+The proofs are mathematical. Small finite examples that illustrate some of the identities are in the file \texttt{finite\_examples.py} in the repository of this paper, with its output in \texttt{finite\_examples\_output.txt} (Python~3, NumPy~2.3.5, SciPy~1.17.0); they are not used in any proof.
+
+\section*{Declaration of competing interest}
+
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a research project on AI systems working on open problems in mathematics. Y.~Shmalo chose the project, its goals and its list of problems, wrote the papers on which this one builds, and directed the work of the agents. The directed passage problem and the growth prediction come from Ganguly, Ginsburg and Jing~\cite{GGJ}, after the work of Chayes~\cite{Chayes} on directed fractal percolation; the planar power saving extends the author's paper~\cite{Shmalo}. Results known before this work are those cited. Theorems~\ref{thm:growth}, \ref{thm:fluct}, \ref{thm:power}, \ref{thm:rates}, \ref{thm:strict} and~\ref{thm:dim} and their proofs are new.
+
+Over a hundred AI agents, OpenAI Codex and Claude (Anthropic), worked on this program of problems at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. The Brain kept the author's earlier papers, the arguments, the calculations and the objections raised in the checks, so that each agent started from the work of the agents before it. The present paper was drafted by an OpenAI Codex research agent, which directed 29 further agent assignments for it: checks of particular steps, exploratory calculations and suggested corrections. In particular the agents worked on the moment bound behind the growth exponent, the geometric power saving, the uniform tail estimates and the dimension of directed intersections. These checks were part of the AI research process; they are not external referee reports, and the paper has not yet been refereed. No proof assistant was used. The author directed and authorized the release of this paper, stands behind every mathematical claim and citation, and is responsible for any remaining error.
+
+\begin{thebibliography}{BJJKP}
+\bibitem[BCJM]{BCJM} E.~Broman, F.~Camia, M.~Joosten and R.~Meester, \emph{Dimension (in)equalities and H\"older continuous curves in fractal percolation}, J. Theoret. Probab. \textbf{26} (2013), 836--854. \href{https://doi.org/10.1007/s10959-012-0413-8}{doi:10.1007/s10959-012-0413-8}.
+
+\bibitem[BJJKP]{BJJKP}
+Z.~Buczolich, E.~J\"arvenp\"a\"a, M.~J\"arvenp\"a\"a, T.~Keleti and T.~P\"oyht\"ari,
+\emph{Fractal percolation is unrectifiable},
+Adv. Math. \textbf{390} (2021), article 107906.
+\href{https://arxiv.org/abs/1910.11796}{arXiv:1910.11796}.
+
+\bibitem[Cha]{Chayes}
+L.~Chayes,
+\emph{On the absence of directed fractal percolation},
+J. Phys. A \textbf{28} (1995), L295--L301.
+
+\bibitem[CCD]{CCD} J.~T.~Chayes, L.~Chayes and R.~Durrett, \emph{Connectivity properties of Mandelbrot's percolation process}, Probab. Theory Related Fields \textbf{77} (1988), 307--324. \href{https://doi.org/10.1007/BF00319291}{doi:10.1007/BF00319291}.
+
+\bibitem[Cha2]{Cha96} L.~Chayes, \emph{On the length of the shortest crossing in the super-critical phase of Mandelbrot's percolation process}, Stochastic Process. Appl. \textbf{61} (1996), 25--43. \href{https://doi.org/10.1016/0304-4149(95)00071-2}{doi:10.1016/0304-4149(95)00071-2}.
+
+\bibitem[DM]{DM} F.~M.~Dekking and R.~W.~J.~Meester, \emph{On the structure of Mandelbrot's percolation process and other random Cantor sets}, J. Stat. Phys. \textbf{58} (1990), 1109--1126. \href{https://doi.org/10.1007/BF01026566}{doi:10.1007/BF01026566}.
+
+\bibitem[FG]{FGr} K.~J.~Falconer and G.~R.~Grimmett, \emph{On the geometry of random Cantor sets and fractal percolation}, J. Theoret. Probab. \textbf{5} (1992), 465--485. \href{https://doi.org/10.1007/BF01060430}{doi:10.1007/BF01060430}.
+
+\bibitem[FJ]{FJ} K.~Falconer and X.~Jin, \emph{Dimension conservation for self-similar sets and fractal percolation}, Int. Math. Res. Not. IMRN \textbf{2015}, no.~24, 13260--13289. \href{https://doi.org/10.1093/imrn/rnv103}{doi:10.1093/imrn/rnv103}.
+
+\bibitem[GGJ]{GGJ}
+S.~Ganguly, V.~Ginsburg and K.~Jing,
+\emph{Directed fractal percolation and non-Lipschitz variants}, preprint,
+\href{https://arxiv.org/abs/2610.12366v1}{arXiv:2610.12366v1} (2026).
+
+\bibitem[GGN]{GGN} S.~Ganguly, V.~Ginsburg and K.~Nam, \emph{Last passage percolation in hierarchical environments}, preprint (2024). \href{https://arxiv.org/abs/2411.08018}{arXiv:2411.08018}.
+
+\bibitem[Ly]{Ly} R.~Lyons, \emph{Random walks and percolation on trees}, Ann. Probab. \textbf{18} (1990), 931--958. \href{https://doi.org/10.1214/aop/1176990730}{doi:10.1214/aop/1176990730}.
+
+\bibitem[Man]{Man} B.~B.~Mandelbrot, \emph{Intermittent turbulence in self-similar cascades: divergence of high moments and dimension of the carrier}, J. Fluid Mech. \textbf{62} (1974), 331--358. \href{https://doi.org/10.1017/S0022112074000711}{doi:10.1017/S0022112074000711}.
+
+\bibitem[RS]{RSi} M.~Rams and K.~Simon, \emph{The geometry of fractal percolation}, in \emph{Geometry and Analysis of Fractals}, Springer Proc. Math. Stat. \textbf{88}, Springer, Heidelberg, 2014, 303--323. \href{https://doi.org/10.1007/978-3-662-43920-3_11}{doi:10.1007/978-3-662-43920-3\_11}.
+
+\bibitem[Shm]{Shmalo}
+Y.~Shmalo,
+\href{https://github.com/yspennstate/power-saving-directed-paths-dyadic-fractal-percolation}{\emph{A power saving for directed paths in planar dyadic fractal percolation}},
+research manuscript dated December 2026, Sections 2--3 and open problems. \href{https://doi.org/10.5281/zenodo.25140631}{doi:10.5281/zenodo.25140631}.
+
+\bibitem[Shm1]{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.\\
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem[Shm2]{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.\\
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[Shm3]{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026.
+\url{https://doi.org/10.5281/zenodo.24150837}.\\
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem[SS]{SS} P.~Shmerkin and V.~Suomala, \emph{The largest slice of fractal percolation}, preprint (2025). \href{https://arxiv.org/abs/2501.15039}{arXiv:2501.15039}.
+\end{thebibliography}
+\end{document}
